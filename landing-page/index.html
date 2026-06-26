@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233b82f6'%3E%3Cpath d='M12 2L2 22h20L12 2zm0 4l6.5 13H5.5L12 6z'/%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>AetherFlow AI | Advanced Data Automation & Ingestion Platform</title>
+    <meta name="title" content="AetherFlow AI | Advanced Data Automation & Ingestion Platform" />
+    <meta name="description" content="Accelerate your data pipelines with AetherFlow AI. Sub-millisecond data transforms, autonomous agent ingestion, and performance-isolated matrix pricing." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aetherflow.ai/" />
+    <meta property="og:title" content="AetherFlow AI | Advanced Data Automation & Ingestion Platform" />
+    <meta property="og:description" content="Accelerate your data pipelines with AetherFlow AI. Sub-millisecond data transforms, autonomous agent ingestion, and performance-isolated matrix pricing." />
+    <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630' fill='%23030712'%3E%3Crect width='1200' height='630' fill='%23030712'/%3E%3Ccircle cx='600' cy='315' r='200' fill='url(%23g)' opacity='0.15'/%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='transparent'/%3E%3C/radialGradient%3E%3C/defs%3E%3C/svg%3E" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="AetherFlow AI | Advanced Data Automation & Ingestion Platform" />
+    <meta property="twitter:description" content="Accelerate your data pipelines with AetherFlow AI. Sub-millisecond data transforms, autonomous agent ingestion, and performance-isolated matrix pricing." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-brand-dark text-gray-100 font-sans selection:bg-brand-accent/30 selection:text-brand-accentLight">
+    
+    <!-- Top Progress Bar (Entry orchestration indicator) -->
+    <div id="loader-bar" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-brand-accent via-brand-purple to-brand-pink z-50 transition-all duration-500 ease-out" style="width: 0%;"></div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-brand-dark/70 backdrop-blur-md border-b border-brand-cardBorder/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-2.5 focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-2 focus:ring-offset-brand-dark rounded-md" id="nav-logo">
+          <svg class="h-8 w-8 text-brand-accent animate-pulse" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span class="text-xl font-bold font-display bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">AetherFlow</span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-400">
+          <a href="#features" class="hover:text-white transition-colors">Features</a>
+          <a href="#calculator" class="hover:text-white transition-colors">Bandwidth Estimator</a>
+          <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+          <a href="#testimonials" class="hover:text-white transition-colors">Testimonials</a>
+        </nav>
+
+        <!-- Right System Latency status and CTA -->
+        <div class="flex items-center space-x-4">
+          <div class="hidden sm:flex items-center space-x-2 bg-brand-card/50 border border-brand-cardBorder px-3 py-1 rounded-full text-xs text-gray-400" id="latency-indicator">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-emerald opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-emerald"></span>
+            </span>
+            <span>API Latency: <strong>4.8ms</strong></span>
+          </div>
+          <button class="bg-brand-accent hover:bg-brand-accentLight text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors duration-150 shadow-lg shadow-brand-accent/20 focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-2 focus:ring-offset-brand-dark open-modal-btn" data-tier="0" id="btn-header-cta">
+            Start Free
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      
+      <!-- Hero Section -->
+      <section class="text-center py-16 md:py-24 relative overflow-hidden" id="hero">
+        <!-- Background light glows -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand-accent/10 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="absolute top-1/3 left-1/3 w-72 h-72 bg-brand-purple/10 blur-[120px] rounded-full pointer-events-none"></div>
+        
+        <!-- Speed Run Badge -->
+        <div class="inline-flex items-center space-x-2 bg-brand-card/80 border border-brand-cardBorder px-4 py-1.5 rounded-full text-xs font-semibold text-brand-accentLight mb-6 animate-entrance" id="hero-badge">
+          <span>⚡ Next-Gen AI Platform Speed Run</span>
+          <span class="w-1.5 h-1.5 bg-brand-accent rounded-full"></span>
+          <span class="text-gray-400">Zero-Dependency Core</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight bg-gradient-to-b from-white via-gray-100 to-gray-400 bg-clip-text text-transparent mb-6 animate-entrance delay-100" id="hero-title" style="line-height: 1.15;">
+          Automate Data Ingestion <br />
+          <span class="bg-gradient-to-r from-brand-accent via-brand-purple to-brand-pink bg-clip-text text-transparent">With Autonomous AI</span>
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-gray-400 mb-10 animate-entrance delay-200" id="hero-description">
+          Zero-configuration data engineering, real-time ingestion, and sub-millisecond transforms. Powered by a performance-isolated matrix orchestration engine.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-entrance delay-300 mb-16" id="hero-actions">
+          <button class="w-full sm:w-auto bg-gradient-to-r from-brand-accent to-brand-purple hover:from-brand-accentLight hover:to-brand-purple text-white px-8 py-4 rounded-xl font-bold shadow-xl shadow-brand-accent/20 transition-all duration-150 hover:-translate-y-0.5 text-center focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-2 open-modal-btn" data-tier="1" id="hero-btn-primary">
+            Deploy Now
+          </button>
+          <a href="#features" class="w-full sm:w-auto bg-brand-card/50 hover:bg-brand-card/80 border border-brand-cardBorder hover:border-gray-700 text-gray-300 hover:text-white px-8 py-4 rounded-xl font-bold transition-all duration-150 text-center focus:outline-none focus:ring-2 focus:ring-gray-700 focus:ring-offset-2" id="hero-btn-secondary">
+            Explore Features
+          </a>
+        </div>
+
+        <!-- NEW FEATURE: Live Streaming terminal simulation widget -->
+        <div class="max-w-3xl mx-auto rounded-xl border border-brand-cardBorder bg-[#02050e]/80 backdrop-blur-md shadow-2xl p-4 text-left font-mono text-xs sm:text-sm animate-entrance delay-400 relative overflow-hidden h-72 md:h-80" id="hero-terminal">
+          <!-- Window Bar Decorators -->
+          <div class="flex items-center justify-between border-b border-brand-cardBorder pb-3 mb-4">
+            <div class="flex space-x-2">
+              <span class="w-3 h-3 bg-red-500 rounded-full inline-block"></span>
+              <span class="w-3 h-3 bg-yellow-500 rounded-full inline-block"></span>
+              <span class="w-3 h-3 bg-green-500 rounded-full inline-block"></span>
+            </div>
+            <span class="text-xs text-gray-500">AetherFlow Ingestion Console v1.4</span>
+            <div class="w-10"></div>
+          </div>
+          <!-- Output Console -->
+          <div class="h-[calc(100%-40px)] overflow-y-auto pr-2 space-y-1.5 scrollbar-thin" id="terminal-screen">
+            <div class="text-brand-accent">[system] Booting AetherFlow matrix orchestrator...</div>
+            <div class="text-brand-purple">[system] Cosine User Similarity matrix initialized (Collaborative Filtering fallback: active)</div>
+            <div class="text-brand-emerald">[system] Server listening on port 8000. Streamlit dashboard active on port 8501</div>
+            <div class="text-gray-500">[api] GET /recommendations latency=4.8ms status=200</div>
+            <div class="text-brand-pink font-semibold">[transform] Schema match identified for 'UserData_Stream'</div>
+            <div class="text-gray-400">[agent] Ingesting Kafka node (Topic: user_signals) -> 125,000 raw events...</div>
+            <div class="text-brand-emerald">[agent] Schema automatically verified. Transforming to PostgreSQL normalization...</div>
+            <!-- Live injected logs will print here -->
+          </div>
+        </div>
+
+        <!-- Metric strip -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto border-t border-b border-brand-cardBorder/60 py-8 mt-16 animate-entrance delay-500" id="hero-metrics">
+          <div>
+            <div class="text-3xl font-extrabold text-white">99.999%</div>
+            <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Uptime Guarantee</div>
+          </div>
+          <div>
+            <div class="text-3xl font-extrabold text-white">&lt; 1.2ms</div>
+            <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Avg Latency</div>
+          </div>
+          <div>
+            <div class="text-3xl font-extrabold text-white">4.2 TB/hr</div>
+            <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Throughput Cap</div>
+          </div>
+          <div>
+            <div class="text-3xl font-extrabold text-white">500ms</div>
+            <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Entry Orchestration</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Showcase Section -->
+      <section class="py-16 scroll-mt-16" id="features">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-white mb-4">Core Feature Architecture</h2>
+          <p class="text-gray-400 max-w-xl mx-auto">Explore the engine driving the world's most responsive AI data automation pipelines.</p>
+        </div>
+
+        <!-- BENTO GRID (Desktop: Viewport >= 768px) -->
+        <div class="hidden md:grid grid-cols-3 gap-6 auto-rows-[220px]" id="bento-grid">
+          
+          <!-- Bento Node 1: Ingestion Stream -->
+          <div class="bento-card col-span-2 row-span-1 p-8 flex flex-col justify-between cursor-pointer" data-index="0" id="bento-node-0">
+            <div class="flex items-start justify-between">
+              <div class="p-3 bg-brand-accent/10 border border-brand-accent/20 rounded-xl text-brand-accent">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <span class="text-xs text-gray-500 font-semibold font-display tracking-widest uppercase">Streaming</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white mb-2">Real-time Ingestion Stream</h3>
+              <p class="text-sm text-gray-400 max-w-xl">Ingest multi-terabyte feeds from Kafka, S3, or PostgreSQL instantly. Scale processing threads dynamically to absorb spikes.</p>
+            </div>
+          </div>
+
+          <!-- Bento Node 2: Autonomous Transformer -->
+          <div class="bento-card col-span-1 row-span-2 p-8 flex flex-col justify-between cursor-pointer" data-index="1" id="bento-node-1">
+            <div class="flex items-start justify-between">
+              <div class="p-3 bg-brand-purple/10 border border-brand-purple/20 rounded-xl text-brand-purple">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+              </div>
+              <span class="text-xs text-gray-500 font-semibold font-display tracking-widest uppercase">Intelligence</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white mb-2">Autonomous Agent Transforms</h3>
+              <p class="text-sm text-gray-400">AI agents automatically parse, clean, and enrich unstructured text, tables, and nested JSON payloads. Intelligent schema mapping updates itself in real-time as your APIs change.</p>
+            </div>
+          </div>
+
+          <!-- Bento Node 3: Low Latency Engine -->
+          <div class="bento-card col-span-1 row-span-1 p-8 flex flex-col justify-between cursor-pointer" data-index="2" id="bento-node-2">
+            <div class="flex items-start justify-between">
+              <div class="p-3 bg-brand-emerald/10 border border-brand-emerald/20 rounded-xl text-brand-emerald">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="text-xs text-gray-500 font-semibold font-display tracking-widest uppercase">Performance</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white mb-2">Sub-millisecond Execution</h3>
+              <p class="text-sm text-gray-400">Built on a performance-isolated low-latency runtime designed for memory efficiency.</p>
+            </div>
+          </div>
+
+          <!-- Bento Node 4: Security Sandbox -->
+          <div class="bento-card col-span-2 row-span-1 p-8 flex flex-col justify-between cursor-pointer" data-index="3" id="bento-node-3">
+            <div class="flex items-start justify-between">
+              <div class="p-3 bg-brand-pink/10 border border-brand-pink/20 rounded-xl text-brand-pink">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <span class="text-xs text-gray-500 font-semibold font-display tracking-widest uppercase">Compliance</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white mb-2">Security-Isolated Sandboxes</h3>
+              <p class="text-sm text-gray-400 max-w-xl">Enterprise-grade encryption keys and complete CPU core isolation out-of-the-box. Run arbitrary Python or SQL transformation code without security compromises.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ACCORDION (Mobile: Viewport < 768px) -->
+        <div class="block md:hidden border border-brand-cardBorder rounded-2xl overflow-hidden" id="mobile-accordion">
+          
+          <!-- Accordion Item 1 -->
+          <div class="accordion-item border-b border-brand-cardBorder bg-brand-card/40 active" data-index="0" id="accordion-item-0">
+            <button class="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none focus:bg-brand-card/85" id="accordion-btn-0">
+              <div class="flex items-center space-x-3">
+                <span class="text-brand-accent font-semibold">01.</span>
+                <span class="font-bold text-white text-sm sm:text-base">Real-time Ingestion Stream</span>
+              </div>
+              <svg class="h-5 w-5 text-gray-500 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <div class="px-6 pb-6 pt-2 text-sm text-gray-400 leading-relaxed border-t border-brand-cardBorder/30">
+                Ingest multi-terabyte feeds from Kafka, S3, or PostgreSQL instantly. Scale processing threads dynamically to absorb spikes, preserving pipeline ordering and schema types.
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion Item 2 -->
+          <div class="accordion-item border-b border-brand-cardBorder bg-brand-card/40" data-index="1" id="accordion-item-1">
+            <button class="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none focus:bg-brand-card/85" id="accordion-btn-1">
+              <div class="flex items-center space-x-3">
+                <span class="text-brand-purple font-semibold">02.</span>
+                <span class="font-bold text-white text-sm sm:text-base">Autonomous Agent Transforms</span>
+              </div>
+              <svg class="h-5 w-5 text-gray-500 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <div class="px-6 pb-6 pt-2 text-sm text-gray-400 leading-relaxed border-t border-brand-cardBorder/30">
+                AI agents automatically parse, clean, and enrich unstructured text, tables, and nested JSON payloads. Intelligent schema mapping updates itself in real-time as your APIs change.
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion Item 3 -->
+          <div class="accordion-item border-b border-brand-cardBorder bg-brand-card/40" data-index="2" id="accordion-item-2">
+            <button class="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none focus:bg-brand-card/85" id="accordion-btn-2">
+              <div class="flex items-center space-x-3">
+                <span class="text-brand-emerald font-semibold">03.</span>
+                <span class="font-bold text-white text-sm sm:text-base">Sub-millisecond Execution</span>
+              </div>
+              <svg class="h-5 w-5 text-gray-500 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <div class="px-6 pb-6 pt-2 text-sm text-gray-400 leading-relaxed border-t border-brand-cardBorder/30">
+                Built on a performance-isolated low-latency runtime designed for memory efficiency and extreme speed under concurrent database locks.
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion Item 4 -->
+          <div class="accordion-item bg-brand-card/40" data-index="3" id="accordion-item-3">
+            <button class="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none focus:bg-brand-card/85" id="accordion-btn-3">
+              <div class="flex items-center space-x-3">
+                <span class="text-brand-pink font-semibold">04.</span>
+                <span class="font-bold text-white text-sm sm:text-base">Security-Isolated Sandboxes</span>
+              </div>
+              <svg class="h-5 w-5 text-gray-500 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <div class="px-6 pb-6 pt-2 text-sm text-gray-400 leading-relaxed border-t border-brand-cardBorder/30">
+                Enterprise-grade encryption keys and complete CPU core isolation out-of-the-box. Run arbitrary Python or SQL transformation code without security compromises.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- NEW FEATURE: Interactive Bandwidth / Throughput cost estimator calculator -->
+      <section class="py-12 bg-brand-card/30 border border-brand-cardBorder/50 rounded-2xl p-6 sm:p-10 mb-16 scroll-mt-20" id="calculator">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+          <!-- Slider selectors -->
+          <div class="lg:col-span-3 space-y-8">
+            <div>
+              <h2 class="text-2xl font-bold text-white mb-2">Estimate Ingestion Bandwidth</h2>
+              <p class="text-sm text-gray-400">Estimate your dynamic system costs instantly using our tariff calculations.</p>
+            </div>
+            
+            <!-- Bandwidth range selector -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="bandwidth-range" class="text-sm font-semibold text-gray-300">Throughput Volume</label>
+                <span class="text-brand-accent font-bold text-base" id="calc-val-bandwidth">50 GB / hr</span>
+              </div>
+              <input type="range" id="bandwidth-range" min="1" max="200" value="50" class="w-full h-1.5 bg-brand-cardBorder rounded-lg appearance-none cursor-pointer accent-brand-accent focus:outline-none" />
+              <div class="flex justify-between text-[10px] text-gray-500 font-mono">
+                <span>1 GB/hr</span>
+                <span>50 GB/hr</span>
+                <span>100 GB/hr</span>
+                <span>150 GB/hr</span>
+                <span>200 GB/hr</span>
+              </div>
+            </div>
+
+            <!-- Concurrent threads selection -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="threads-select" class="text-sm font-semibold text-gray-300">Parallel Pipeline Threads</label>
+                <span class="text-brand-purple font-bold text-base" id="calc-val-threads">2 Threads</span>
+              </div>
+              <select id="threads-select" class="w-full bg-brand-dark/70 border border-brand-cardBorder text-gray-200 text-sm font-semibold rounded-xl px-4 py-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-purple micro-transition">
+                <option value="1">1 Active Ingestion Thread (Basic)</option>
+                <option value="2" selected>2 Parallel Compute Threads (Recommended)</option>
+                <option value="5">5 High-Volume Parallel Threads</option>
+                <option value="10">10 Dedicated Isolated CPU Core Threads</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Output summary pricing recommendations box -->
+          <div class="lg:col-span-2 p-6 rounded-2xl bg-[#0b0f19] border border-brand-cardBorder flex flex-col justify-between h-full space-y-6">
+            <div class="space-y-4">
+              <span class="text-[10px] bg-brand-accent/15 text-brand-accentLight font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md inline-block">Recommended Plan</span>
+              <h3 class="text-2xl font-bold text-white" id="calc-rec-plan">Professional Plan</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">This selection is configured with sufficient bandwidth and isolation keys. Best for production loads.</p>
+              
+              <!-- Calculated Price display -->
+              <div class="pt-4 border-t border-brand-cardBorder/40">
+                <span class="text-[10px] text-gray-400 uppercase font-bold tracking-wider">Estimated Cost</span>
+                <div class="flex items-baseline space-x-1.5 mt-1">
+                  <span class="text-xl font-bold text-gray-300" id="calc-rec-symbol">$</span>
+                  <span class="text-4xl font-extrabold text-white" id="calc-rec-price">49</span>
+                  <span class="text-xs text-gray-500 font-semibold">/ mo</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="w-full bg-gradient-to-r from-brand-accent to-brand-purple text-white font-bold py-3.5 rounded-xl text-center micro-transition text-sm hover:from-brand-accentLight hover:to-brand-purple focus:outline-none focus:ring-2 focus:ring-brand-accent open-modal-btn" id="calc-cta-btn" data-tier="1">
+              Select This Plan
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Tier Matrix Section -->
+      <section class="py-16 scroll-mt-16" id="pricing">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl font-bold text-white mb-4">Isolated Performance Pricing</h2>
+          <p class="text-gray-400 max-w-xl mx-auto">Calculations driven by regional tariff matrices. Updates bypass global rendering pipelines.</p>
+        </div>
+
+        <!-- Switcher Panel (Currency & Billing Cycle) -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-12" id="pricing-switches">
+          
+          <!-- Billing Cycle (Monthly / Annual Toggle) -->
+          <div class="flex items-center space-x-3 bg-brand-card/80 border border-brand-cardBorder px-4 py-2.5 rounded-xl shadow-inner">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Billing</span>
+            <div class="flex items-center space-x-2 bg-brand-dark/60 p-1 rounded-lg border border-brand-cardBorder/60">
+              <button type="button" class="px-3 py-1 text-xs font-bold rounded-md bg-brand-accent text-white micro-transition focus:outline-none" id="billing-monthly" data-billing="monthly">
+                Monthly
+              </button>
+              <button type="button" class="px-3 py-1 text-xs font-bold rounded-md text-gray-400 hover:text-white micro-transition focus:outline-none flex items-center space-x-1" id="billing-annual" data-billing="annual">
+                <span>Annual</span>
+                <span class="bg-brand-emerald/15 text-brand-emerald text-[9px] px-1 rounded">Save 20%</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Currency Selector Dropdown -->
+          <div class="flex items-center space-x-3 bg-brand-card/80 border border-brand-cardBorder px-4 py-2.5 rounded-xl shadow-inner relative">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Currency</span>
+            <div class="relative">
+              <select id="currency-select" class="bg-brand-dark/70 border border-brand-cardBorder text-white text-xs font-bold rounded-lg px-3 py-1.5 pr-8 appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-accent micro-transition">
+                <option value="USD">USD ($)</option>
+                <option value="INR">INR (₹)</option>
+                <option value="EUR">EUR (€)</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
+                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                  <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Pricing Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch" id="pricing-matrix-cards">
+          
+          <!-- Card 1: Developer -->
+          <div class="bento-card p-8 flex flex-col justify-between" id="pricing-card-0">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-sm font-semibold text-brand-accent uppercase tracking-wider">Developer</span>
+                <span class="text-xs bg-brand-accent/10 border border-brand-accent/20 text-brand-accent px-2 py-0.5 rounded-md">Free Sandbox</span>
+              </div>
+              <p class="text-gray-400 text-sm mb-6">Build data models and test pipelines with limited node bandwidth.</p>
+              
+              <!-- Pricing Value Wrapper -->
+              <div class="flex items-baseline space-x-1.5 mb-8">
+                <!-- Isolating symbol & value inside specific text nodes to satisfy strict render checks -->
+                <span class="text-2xl font-semibold text-gray-300" id="price-symbol-0">$</span>
+                <span class="text-5xl font-extrabold text-white tracking-tight" id="price-value-0">19</span>
+                <span class="text-sm text-gray-400 font-medium" id="price-period-0">/ mo</span>
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-gray-300 border-t border-brand-cardBorder/40 pt-6 mb-8">
+                <li class="flex items-center space-x-2">
+                  <svg class="h-4.5 w-4.5 text-brand-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>100K free transformations/mo</span>
+                </li>
+                <li class="flex items-center space-x-2">
+                  <svg class="h-4.5 w-4.5 text-brand-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>1 Ingestion pipeline stream</span>
+                </li>
+                <li class="flex items-center space-x-2 text-gray-500">
+                  <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                  <span>Custom code sandboxes</span>
+                </li>
+              </ul>
+            </div>
+            <button class="w-full bg-brand-cardBorder/40 hover:bg-brand-cardBorder border border-brand-cardBorder hover:border-gray-600 text-white font-bold py-3.5 rounded-xl text-center micro-transition text-sm focus:outline-none focus:ring-2 focus:ring-gray-600 open-modal-btn" data-tier="0" id="pricing-btn-0">
+              Get Started
+            </button>
+          </div>
+
+          <!-- Card 2: Professional (Popular) -->
+          <div class="bento-card p-8 flex flex-col justify-between border-brand-accent/50 shadow-xl shadow-brand-accent/5 relative" id="pricing-card-1">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-accent to-brand-purple text-white text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-full border border-brand-accent/40">
+              Most Popular
+            </div>
+            
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-sm font-semibold text-brand-purple uppercase tracking-wider">Professional</span>
+                <span class="text-xs bg-brand-purple/10 border border-brand-purple/20 text-brand-purple px-2 py-0.5 rounded-md">Growth</span>
+              </div>
+              <p class="text-gray-400 text-sm mb-6">Scale analytics models and handle heavy real-time production loads.</p>
+              
+              <!-- Pricing Value Wrapper -->
+              <div class="flex items-baseline space-x-1.5 mb-8">
+                <span class="text-2xl font-semibold text-gray-300" id="price-symbol-1">$</span>
+                <span class="text-5xl font-extrabold text-white tracking-tight" id="price-value-1">49</span>
+                <span class="text-sm text-gray-400 font-medium" id="price-period-1">/ mo</span>
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-gray-300 border-t border-brand-cardBorder/40 pt-6 mb-8">
+                <li class="flex items-center space-x-2">
+                  <svg class="h-4.5 w-4.5 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>5M transformations/mo</span>
+                </li>
+                <li class="flex items-center space-x-2">
+                  <svg class="h-4.5 w-4.5 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>5 Ingestion pipeline streams</span>
+                </li>
+                <li class="flex items-center space-x-2">
+                  <svg class="h-4.5 w-4.5 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Custom code sandboxes</span>
+                </li>
+              </ul>
+            </div>
+            <button class="w-full bg-gradient-to-r from-brand-accent to-brand-purple hover:from-brand-accentLight hover:to-brand-purple text-white font-bold py-3.5 rounded-xl text-center micro-transition text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent open-modal-btn" data-tier="1" id="pricing-btn-1">
+              Upgrade to Pro
+            </button>
+          </div>
+
+          <!-- Card 3: Enterprise -->
+          <div class="bento-card p-8 flex flex-col justify-between" id="pricing-card-2">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-sm font-semibold text-brand-pink uppercase tracking-wider">Enterprise</span>
+                <span class="text-xs bg-brand-pink/10 border border-brand-pink/20 text-brand-pink px-2 py-0.5 rounded-md">Massive Scale</span>
+              </div>
+              <p class="text-gray-400 text-sm mb-6">Uncapped pipeline streams, dedicated compute power, and SLAs.</p>
+              
+              <!-- Pricing Value Wrapper -->
+              <div class="flex items-baseline space-x-1.5 mb-8">
+                <span class="text-2xl font-semibold text-gray-300" id="price-symbol-2">$</span>
+                <span class="text-5xl font-extrabold text-white tracking-tight" id="price-value-2">129</span>
+                <span class="text-sm text-gray-400 font-medium" id="price-period-2">/ mo</span>
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-gray-300 border-t border-brand-cardBorder/40 pt-6 mb-8">
+                <li class="flex items-center space-x-2">
+                  <svg class="h-4.5 w-4.5 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Uncapped transformations/mo</span>
+                </li>
+                <li class="flex items-center space-x-2">
+                  <svg class="h-4.5 w-4.5 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Unlimited Ingestion pipelines</span>
+                </li>
+                <li class="flex items-center space-x-2">
+                  <svg class="h-4.5 w-4.5 text-brand-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Dedicated single-tenant servers</span>
+                </li>
+              </ul>
+            </div>
+            <button class="w-full bg-brand-cardBorder/40 hover:bg-brand-cardBorder border border-brand-cardBorder hover:border-gray-600 text-white font-bold py-3.5 rounded-xl text-center micro-transition text-sm focus:outline-none focus:ring-2 focus:ring-gray-600 open-modal-btn" data-tier="2" id="pricing-btn-2">
+              Contact Sales
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Social Proof / Testimonials Section -->
+      <section class="py-16 scroll-mt-16" id="testimonials">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold text-white mb-4">Trusted by High-Velocity Teams</h2>
+          <p class="text-gray-400 max-w-xl mx-auto">See how top engineering organizations scale ingestion without database lockdowns.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="testimonials-grid">
+          
+          <!-- Testimonial 1 -->
+          <div class="bento-card p-8 flex flex-col justify-between" id="testimonial-card-0">
+            <p class="text-gray-300 italic text-base leading-relaxed mb-6">
+              "We migrated all our core stream transforms to AetherFlow. We scaled our API load to 10M events daily while keeping latencies under 5ms. The isolated matrix pricing is predictable and saved us 40% on cloud overhead."
+            </p>
+            <div class="flex items-center space-x-4">
+              <div class="w-10 h-10 rounded-full bg-brand-accent/20 flex items-center justify-center font-bold text-brand-accent">
+                AR
+              </div>
+              <div>
+                <div class="text-sm font-bold text-white">Alex Rivera</div>
+                <div class="text-xs text-gray-500">Lead Platform Engineer, CloudCorp</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="bento-card p-8 flex flex-col justify-between" id="testimonial-card-1">
+            <p class="text-gray-300 italic text-base leading-relaxed mb-6">
+              "The Bento-to-Accordion view makes managing tasks and viewing pipeline performance incredibly seamless. When developers resize viewports, the active panel lock is incredibly robust. True engineering speed."
+            </p>
+            <div class="flex items-center space-x-4">
+              <div class="w-10 h-10 rounded-full bg-brand-purple/20 flex items-center justify-center font-bold text-brand-purple">
+                SC
+              </div>
+              <div>
+                <div class="text-sm font-bold text-white">Sarah Chen</div>
+                <div class="text-xs text-gray-500">CTO, DataScale AI</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-brand-card/30 border-t border-brand-cardBorder/50 py-12 mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-center space-x-2" id="footer-logo">
+          <svg class="h-6 w-6 text-brand-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span class="text-lg font-bold font-display text-white">AetherFlow AI</span>
+        </div>
+        <p class="text-xs text-gray-500" id="footer-copyright">&copy; 2026 AetherFlow AI, Inc. Built for the Next-Gen Speed Run.</p>
+        <div class="flex space-x-6 text-xs text-gray-500" id="footer-links">
+          <a href="#" class="hover:text-gray-400">Security</a>
+          <a href="#" class="hover:text-gray-400">Privacy Policy</a>
+          <a href="#" class="hover:text-gray-400">Status</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- DYNAMIC PREMIUM MODAL WINDOW CONTAINER -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-brand-dark/80 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+      <div id="modal-window" class="bg-brand-card border border-brand-cardBorder rounded-2xl w-full max-w-lg p-6 sm:p-8 relative shadow-2xl transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto">
+        
+        <!-- Close Button -->
+        <button id="modal-close-btn" class="absolute top-4 right-4 text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-brand-accent rounded-lg p-1 micro-transition">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <!-- Dynamic Modal Content (Injected by JS) -->
+        <div id="modal-content-area" class="space-y-6">
+          <!-- Sign up / Checkout details dynamically loaded -->
+        </div>
+
+      </div>
+    </div>
+
+    <!-- App Script -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

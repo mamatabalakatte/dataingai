@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-dark: #030712;
+  --color-brand-card: #0B0F19;
+  --color-brand-cardBorder: #1F2937;
+  --color-brand-accent: #3b82f6;
+  --color-brand-accentLight: #60a5fa;
+  --color-brand-purple: #8b5cf6;
+  --color-brand-pink: #ec4899;
+  --color-brand-emerald: #10b981;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Premium Design Styling and Transitions */
+:root {
+  color-scheme: dark;
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #030712; /* brand.dark */
+  color: #f3f4f6; /* gray-100 */
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* Custom Micro-interactions: 150ms - 200ms Ease-Out */
+.micro-transition {
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom Structural Transitions: 300ms - 400ms Ease-In-Out */
+.structural-transition {
+  transition: all 350ms cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+/* Bento Cards Hover Effects */
+.bento-card {
+  position: relative;
+  background-color: #0B0F19;
+  border: 1px solid #1F2937;
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-card:hover {
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.15);
+  transform: translateY(-2px);
+}
+
+.bento-card.active-bento {
+  border-color: rgba(59, 130, 246, 0.8);
+  box-shadow: 0 10px 30px -5px rgba(59, 130, 246, 0.25);
+}
+
+/* Custom Accordion Easing */
+.accordion-content {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 350ms cubic-bezier(0.87, 0, 0.13, 1),
+              opacity 350ms cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+.accordion-item.active .accordion-content {
+  max-height: 500px;
+  opacity: 1;
+}
+
+/* Entry Animation Keyframes for Staggered Load */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-entrance {
+  opacity: 0;
+  animation: fadeInUp 450ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Delay modifiers */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Custom slider thumb styles for cost calculator */
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  background: #3b82f6;
+  border: 2px solid #0b0f19;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  transition: transform 100ms ease, background 100ms ease;
+  margin-top: -6px; /* center it */
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: #60a5fa;
+}
+
+input[type=range]::-moz-range-thumb {
+  background: #3b82f6;
+  border: 2px solid #0b0f19;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  transition: transform 100ms ease, background 100ms ease;
+}
+
+input[type=range]::-moz-range-thumb:hover {
+  transform: scale(1.2);
+  background: #60a5fa;
+}
+
+/* Terminal blink cursor */
+.terminal-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  background-color: #60a5fa;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
