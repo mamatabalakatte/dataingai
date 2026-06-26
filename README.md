@@ -4,6 +4,13 @@ A production-ready, high-performance Recommendation System Microservice combinin
 
 ---
 
+## ⚡ Datainjai AI Landing Page (Next-Gen Speed Run)
+We have built and deployed a premium, high-converting, and responsive landing page for the AI Data Automation platform.
+* **Live Deployment URL:** [https://datainjai.vercel.app](https://datainjai.vercel.app)
+* **Code Base:** [landing-page/](file:///Users/mamatabalakatte/Desktop/xeon/engine/HIDEVS%20/donno/pro/landing-page/) (Vanilla JS, Vite, Tailwind CSS v4)
+
+---
+
 ## 🎯 System Architecture & Design
 
 ```mermaid
