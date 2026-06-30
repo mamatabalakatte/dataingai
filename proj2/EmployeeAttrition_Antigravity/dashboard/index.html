@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Talent Attrition Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <span class="logo-icon">💎</span>
+                <span class="logo-text">Enterprise Talent</span>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <span class="nav-icon">📊</span> Dashboard
+                </button>
+                <button class="nav-item" data-tab="predictor">
+                    <span class="nav-icon">🔮</span> Risk Predictor
+                </button>
+                <button class="nav-item" data-tab="roi">
+                    <span class="nav-icon">💰</span> ROI Calculator
+                </button>
+                <button class="nav-item" data-tab="insights">
+                    <span class="nav-icon">💡</span> Model Insights
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="summary.pdf" download class="btn-download-pdf">
+                    <span>📄</span> Download PDF Report
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-title">
+                    <h1 id="page-title">Executive Dashboard</h1>
+                    <p id="page-subtitle">Proactive Attrition Analytics & Talent Risk Mitigation</p>
+                </div>
+                <div class="header-status">
+                    <span class="status-indicator"></span> System Active
+                </div>
+            </header>
+
+            <!-- Tab: Dashboard -->
+            <section id="tab-dashboard" class="tab-section active">
+                <!-- KPI Row -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Historical Attrition Rate</span>
+                            <span class="kpi-icon">📈</span>
+                        </div>
+                        <div class="kpi-value">16.1%</div>
+                        <div class="kpi-sub">1,470 Historical Records</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Model Predictive Recall</span>
+                            <span class="kpi-icon">🎯</span>
+                        </div>
+                        <div class="kpi-value">80.0%</div>
+                        <div class="kpi-sub">F1-Score: 0.443 (Logistic Regression)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Critical Attrition Hotspot</span>
+                            <span class="kpi-icon">⚠️</span>
+                        </div>
+                        <div class="kpi-value font-small">Sales Reps</div>
+                        <div class="kpi-sub">39.8% Turnover Rate</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Estimated Financial Risk</span>
+                            <span class="kpi-icon">💰</span>
+                        </div>
+                        <div class="kpi-value font-small">$1.2M - $1.8M</div>
+                        <div class="kpi-sub">Annual replacement cost leakage</div>
+                    </div>
+                </div>
+
+                <!-- Charts Display Grid -->
+                <div class="content-grid">
+                    <div class="card chart-card">
+                        <h2>Attrition Rate by Department & Job Role</h2>
+                        <div class="image-wrapper">
+                            <img src="charts/dept_job_role_attrition.png" alt="Department & Job Role Attrition Rate">
+                        </div>
+                    </div>
+                    <div class="card chart-card">
+                        <h2>Monthly Income: Stayed vs Left</h2>
+                        <div class="image-wrapper">
+                            <img src="charts/monthly_income_comparison.png" alt="Monthly Income Comparison">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Predictor -->
+            <section id="tab-predictor" class="tab-section">
+                <div class="predictor-layout">
+                    <div class="card form-card">
+                        <h2>Employee Scenario Parameters</h2>
+                        <form id="predictor-form" class="predictor-grid">
+                            <!-- Numeric Controls -->
+                            <div class="form-group">
+                                <label for="age">Age: <span id="val-age">32</span></label>
+                                <input type="range" id="age" min="18" max="60" value="32">
+                            </div>
+                            <div class="form-group">
+                                <label for="income">Monthly Income ($): <span id="val-income">3,500</span></label>
+                                <input type="range" id="income" min="1000" max="20000" step="100" value="3500">
+                            </div>
+                            <div class="form-group">
+                                <label for="tenure">Years at Company: <span id="val-tenure">1</span></label>
+                                <input type="range" id="tenure" min="0" max="40" value="1">
+                            </div>
+
+                            <!-- Dropdowns -->
+                            <div class="form-group">
+                                <label for="overtime">Works Overtime?</label>
+                                <select id="overtime">
+                                    <option value="Yes">Yes</option>
+                                    <option value="No" selected>No</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="travel">Business Travel</label>
+                                <select id="travel">
+                                    <option value="Non-Travel">Non-Travel</option>
+                                    <option value="Travel_Rarely">Travel Rarely</option>
+                                    <option value="Travel_Frequently" selected>Travel Frequently</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="marital">Marital Status</label>
+                                <select id="marital">
+                                    <option value="Single" selected>Single</option>
+                                    <option value="Married">Married</option>
+                                    <option value="Divorced">Divorced</option>
+                                </select>
+                            </div>
+
+                            <!-- Sliders -->
+                            <div class="form-group">
+                                <label for="satisfaction">Job Satisfaction (1-4): <span id="val-satisfaction">2</span></label>
+                                <input type="range" id="satisfaction" min="1" max="4" value="2">
+                            </div>
+                            <div class="form-group">
+                                <label for="wlb">Work-Life Balance (1-4): <span id="val-wlb">2</span></label>
+                                <input type="range" id="wlb" min="1" max="4" value="2">
+                            </div>
+                            <div class="form-group">
+                                <label for="role">Job Role</label>
+                                <select id="role">
+                                    <option value="Sales Representative" selected>Sales Representative</option>
+                                    <option value="Laboratory Technician">Laboratory Technician</option>
+                                    <option value="Sales Executive">Sales Executive</option>
+                                    <option value="Research Scientist">Research Scientist</option>
+                                    <option value="Healthcare Representative">Healthcare Representative</option>
+                                    <option value="Manufacturing Director">Manufacturing Director</option>
+                                    <option value="Manager">Manager</option>
+                                    <option value="Research Director">Research Director</option>
+                                    <option value="Human Resources">Human Resources</option>
+                                </select>
+                            </div>
+
+                            <button type="button" id="btn-predict" class="btn-primary">Analyze Departure Risk</button>
+                        </form>
+                    </div>
+
+                    <div class="card result-card">
+                        <h2>Talent Risk Assessment</h2>
+                        <div id="result-placeholder" class="result-placeholder">
+                            <span class="placeholder-icon">🔮</span>
+                            <p>Adjust the sliders and select properties on the left, then click "Analyze Departure Risk" to see predictions.</p>
+                        </div>
+                        <div id="result-display" class="result-display hidden">
+                            <div class="score-circle-container">
+                                <svg class="progress-ring" width="160" height="160">
+                                    <circle class="progress-ring__circle-bg" stroke="#E2E8F0" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                                    <circle class="progress-ring__circle" id="progress-circle" stroke="#E11D48" stroke-width="12" stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80"/>
+                                </svg>
+                                <div class="score-value" id="risk-pct">78%</div>
+                            </div>
+                            <div class="risk-badge" id="risk-badge">HIGH RISK</div>
+                            <div class="risk-recommendations">
+                                <h3>Strategic Recommendations</h3>
+                                <p id="risk-rec-text"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: ROI -->
+            <section id="tab-roi" class="tab-section">
+                <div class="roi-layout">
+                    <div class="card roi-inputs">
+                        <h2>Financial Modeling Parameters</h2>
+                        <div class="form-group margin-large">
+                            <label for="roi-org-size">Organization Size: <span id="val-roi-org-size">1,470</span> employees</label>
+                            <input type="range" id="roi-org-size" min="100" max="10000" step="50" value="1470">
+                        </div>
+                        <div class="form-group margin-large">
+                            <label for="roi-avg-salary">Average Monthly Salary ($): <span id="val-roi-avg-salary">6,500</span></label>
+                            <input type="range" id="roi-avg-salary" min="2000" max="15000" step="100" value="6500">
+                        </div>
+                        <div class="form-group margin-large">
+                            <label for="roi-exit-rate">Historical Attrition Rate (%): <span id="val-roi-exit-rate">16.1</span>%</label>
+                            <input type="range" id="roi-exit-rate" min="5" max="30" step="0.5" value="16.1">
+                        </div>
+                    </div>
+
+                    <div class="card roi-results">
+                        <h2>Projected Retention Impact (Annual)</h2>
+                        <div class="roi-metric-row">
+                            <div class="roi-metric">
+                                <span class="roi-metric-label">Estimated Exits per Year</span>
+                                <span class="roi-metric-val" id="roi-exits">236</span>
+                            </div>
+                            <div class="roi-metric">
+                                <span class="roi-metric-label">Financial Loss (Baseline)</span>
+                                <span class="roi-metric-val txt-rose" id="roi-loss">$2.76M</span>
+                            </div>
+                        </div>
+                        <hr class="card-divider">
+                        <div class="roi-highlight">
+                            <div class="roi-highlight-title">Estimated Annual Savings</div>
+                            <div class="roi-highlight-val" id="roi-savings">$500,000</div>
+                            <p class="roi-highlight-text">
+                                Assumes the ML system flags high-risk staff, and HR successfully retains <b>30%</b> of the flagged talent with targeted policies.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Insights -->
+            <section id="tab-insights" class="tab-section">
+                <div class="insights-container">
+                    <div class="card insights-summary">
+                        <h2>Predictive Model Insights</h2>
+                        <p class="margin-small">
+                            Our machine learning models analyze 31 active variables to isolate combinations of factors that drive employee exits. 
+                            Rather than looking at single drivers in isolation, the model evaluates the <b>compounding risk</b> of features like overtime, travel demands, role dynamics, and job tenure.
+                        </p>
+                        <div class="insights-grid">
+                            <div class="insight-point">
+                                <h3>⚡ Overtime Impact</h3>
+                                <p>Systemic overtime is the single most powerful voluntary exit indicator. Employees working overtime have an exit rate of <b>30.5%</b> compared to 10.4% for non-overtime staff.</p>
+                            </div>
+                            <div class="insight-point">
+                                <h3>✈️ Frequent Travel</h3>
+                                <p>Friction from frequent travel increases turnover to <b>24.9%</b>. Muting travel or offering flexible travel schedules directly acts as a retention lever.</p>
+                            </div>
+                            <div class="insight-point">
+                                <h3>📊 Career Mobility</h3>
+                                <p>Roles like Sales Representatives and Lab Technicians show structural vulnerabilities. Progression plans must be established early in the employee's lifecycle.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="insights-charts-grid">
+                        <div class="card chart-card">
+                            <h2>Top 10 Feature Importances (Model Weights)</h2>
+                            <div class="image-wrapper">
+                                <img src="charts/feature_importance.png" alt="Feature Importance Chart">
+                            </div>
+                        </div>
+                        <div class="card chart-card">
+                            <h2>Model Comparison (ROC Curve)</h2>
+                            <div class="image-wrapper">
+                                <img src="charts/roc_curve_comparison.png" alt="ROC Curve Comparison Chart">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
